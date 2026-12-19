@@ -13,9 +13,8 @@ sources:
             - raw
           meta:
             owner: "DATA_PRODUCT_TEAM"
-          contract:
-            enforced:
-              true
+            contract:
+              enforced: true
         columns:
           - name: season_id
             data_type: bigint

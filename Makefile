@@ -36,7 +36,7 @@ debug-dbt-config:
 
 transform: ingest dbt-seed
 	@echo "🚀 Transforming with dbt"
-	@$(DBT_CMD) run -f $(DBT_OPTIONS)
+	@$(DBT_CMD) build -f $(DBT_OPTIONS)
 
 test-ingest:
 	@echo "🚀 Testing code: Running pytest"
@@ -56,12 +56,13 @@ dbt-cmd:
 
 dbt-docs-serve:
 	@echo "🚀 Generating dbt docs"
-	@docglow generate --project-dir $(PROJECT_DIR) --output-dir ./demo-site
-	@docglow serve --dir ./demo-site
+	@uv run dbt compile --generate-info-schema --static-analysis strict $(DBT_OPTIONS)
+	@uv run dbt docs generate --no-compile $(DBT_OPTIONS)
+	@uv run dbt docs serve --target-path $(PROJECT_DIR)/target
 
 dbt-compile:
 	@echo "🚀 Compiling dbt models"
-	@$(DBT_CMD) compile $(DBT_OPTIONS)
+	@$(DBT_CMD) compile --generate-info-schema --static-analysis strict $(DBT_OPTIONS)
 
 dbt-deps:
 	@echo "🚀 Installing dbt dependencies"
